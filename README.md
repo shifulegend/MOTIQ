@@ -544,7 +544,7 @@ cd groky-app && npm run typecheck && npm run lint && npm run test:voice
 | `computer-vision` + `vision/grok` | 181 passed, 2 skipped |
 | `groky-app` `test:voice` | All checks passed |
 
-RoboDK and URSim integration tests are opt-in with `RUN_ROBODK_TESTS=1` and `RUN_URSIM_TESTS=1`. The repository has no CI yet.
+RoboDK and URSim integration tests are opt-in with `RUN_ROBODK_TESTS=1` and `RUN_URSIM_TESTS=1`. CI runs two GitHub Actions workflows: `desktop-ci.yml` (pull request checks for the desktop app, the mobile app and the teach server) and `desktop-release.yml` (builds the desktop installers on version tags). The suites above are not run in CI.
 
 > [!TIP]
 > **Before you run the suites**, a few things keep the results clean:
@@ -553,7 +553,7 @@ RoboDK and URSim integration tests are opt-in with `RUN_ROBODK_TESTS=1` and `RUN
 > - **No URSim or `ur_jog` driver on this PC:** add `--deselect tests/test_bridge_push_overview.py`. Those tests expect Docker with URSim and the physical-arm driver.
 > - **App checks:** use `npm run typecheck` and `npm run test:voice`. `npm run lint` applies strict React hook rules that some screens don't follow yet.
 > - **Benchmark:** `benchmark/cross_tokenize.py` looks for `Groky_Planner_Agent/` at the repo root. Copy or link `computer-vision/Groky_Planner_Agent` there first. That folder is the earlier standalone planner kept for the benchmark. The live one is `computer-vision/vision/planner`.
-> - **Faster clone:** the detector models make the full history about 70 MB. `git clone --depth 1` is enough to run everything.
+> - **Faster clone:** the detector models make a full clone about 150 MB. `git clone --depth 1` is enough to run everything.
 > - **Contributing:** add `__pycache__/`, `*.pyc` and `.DS_Store` to your global gitignore so they don't end up in commits.
 
 ## Troubleshooting
